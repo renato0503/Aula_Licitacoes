@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atividades do 2º fim de semana — Licitações e LRF</title>
+<meta name="description" content="Orientações e entrega individual das atividades do 2º fim de semana: caso integrado do pregão à sanção e LRF e transparência no seu município.">
+<style>
+  :root{
+    --ink:#1d2733;
+    --petrol:#0f4c5c;
+    --petrol-dark:#0a3945;
+    --turquoise:#14919b;
+    --sand:#f6f4ef;
+    --line:#dfe3e6;
+    --field:#8a979e;
+    --muted:#5c6a72;
+    --error:#a4262c;
+    --error-bg:#fdf0f0;
+    --warn-bg:#fff6dd;
+    --warn-line:#e3c56b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Calibri,Arial,sans-serif;color:var(--ink);background:var(--sand);line-height:1.6}
+  a{color:var(--petrol)}
+  .wrap{max-width:820px;margin:0 auto;padding:0 16px}
+  header{background:linear-gradient(135deg,var(--petrol-dark),var(--petrol) 55%,var(--turquoise));color:#fff;padding:40px 0 36px}
+  header a{color:#fff}
+  .back{font-size:.9rem}
+  header h1{margin:10px 0 6px;font-size:2rem;line-height:1.2;letter-spacing:-.5px}
+  header .sub{font-size:1.05rem;opacity:.92;margin:0 0 20px}
+  .tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0}
+  .tags li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 12px;font-size:.85rem}
+  main.wrap{padding:28px 16px 56px}
+  section,.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin:0 0 20px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  h2{font-size:1.35rem;line-height:1.3;color:var(--petrol);margin:0 0 10px}
+  .eyebrow{display:block;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--turquoise)}
+  h3{font-size:1.02rem;line-height:1.35;color:var(--petrol);margin:26px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+  p{margin:0 0 12px}
+  ol.how{margin:0;padding-left:22px}
+  ol.how li{margin-bottom:6px}
+  .case{border-left:4px solid var(--turquoise);background:#eef7f8;padding:12px 16px;margin:0 0 14px;border-radius:0 6px 6px 0}
+  .field{margin:0 0 16px}
+  label,legend,.label{display:block;font-weight:600;font-size:.95rem;margin:0 0 4px;padding:0}
+  fieldset{border:0;padding:0;margin:0 0 16px;min-width:0}
+  .hint{display:block;font-size:.86rem;color:var(--muted);margin:-2px 0 6px}
+  input[type=text],input[type=email],input[type=url],select,textarea{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:#fff;border:1px solid var(--field);border-radius:6px;padding:9px 11px}
+  textarea{min-height:104px;resize:vertical}
+  textarea.short{min-height:72px}
+  .choice{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:0 0 6px}
+  .choice input{margin-top:6px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+  .risk{display:grid;grid-template-columns:3fr 2fr;gap:0 16px}
+  .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 16px}
+  table.quadro{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:.95rem}
+  table.quadro th{background:var(--petrol);color:#fff;text-align:left;padding:8px 10px}
+  table.quadro td{border-bottom:1px solid var(--line);padding:8px 10px}
+  table.quadro td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tabela-rolagem{overflow-x:auto}
+  .fato{border-left:4px solid #c98a1f;background:#fff8ea;padding:10px 14px;margin:0 0 12px;border-radius:0 6px 6px 0}
+  .notice{padding:12px 16px;border-radius:6px;margin:0 0 14px}
+  .notice.warn{background:var(--warn-bg);border:1px solid var(--warn-line)}
+  .notice.error{background:var(--error-bg);border:1px solid var(--error);color:var(--error)}
+  .submit-row{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+  button{font:inherit;font-weight:600;border-radius:6px;padding:11px 22px;cursor:pointer;border:1px solid var(--petrol);background:var(--petrol);color:#fff}
+  button:hover:not(:disabled){background:var(--petrol-dark)}
+  button:disabled{opacity:.55;cursor:not-allowed}
+  button.secondary{background:#fff;color:var(--petrol)}
+  button.secondary:hover{background:#eef7f8}
+  #rascunho{font-size:.86rem;color:var(--muted)}
+  .protocol{font-size:1.6rem;font-weight:700;letter-spacing:.03em;color:var(--petrol);margin:0 0 12px;overflow-wrap:anywhere}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--turquoise);outline-offset:1px}
+  [hidden]{display:none!important}
+  footer{border-top:1px solid var(--line);padding:20px 0 36px;color:var(--muted);font-size:.86rem}
+  @media (max-width:600px){
+    header h1{font-size:1.65rem}
+    section,.panel{padding:18px 16px}
+    .two,.risk,.three{grid-template-columns:1fr}
+    button{width:100%}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="back" href="../index.html">← Página do curso</a>
+    <h1>Atividades do 2º fim de semana</h1>
+    <p class="sub">Licitações e Lei de Responsabilidade Fiscal — Prof. Renato Rosa · Encontros 3 e 4</p>
+    <ul class="tags">
+      <li>Individual</li>
+      <li>2 atividades, 1 envio</li>
+      <li>Entrega até 13/12/2026, 23h59</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="panel" id="sucesso" tabindex="-1" hidden>
+    <h2>Entrega recebida</h2>
+    <p>Guarde o número do seu protocolo:</p>
+    <p class="protocol" id="protocolo"></p>
+    <p id="sucesso-detalhe"></p>
+    <button type="button" class="secondary" id="corrigir">Corrigir e reenviar</button>
+  </div>
+
+  <form id="formulario" novalidate>
+
+    <section>
+      <h2>Como fazer</h2>
+      <ol class="how">
+        <li>Faça as duas atividades <strong>individualmente</strong>, com as suas próprias palavras. Todos os campos são obrigatórios.</li>
+        <li>Sempre que a pergunta pedir, <strong>cite o artigo da lei</strong>. A resposta certa sem fundamento vale menos.</li>
+        <li>Pode preencher aos poucos: o rascunho fica salvo neste navegador até você enviar.</li>
+        <li>Ao terminar, clique em <strong>Enviar as duas atividades</strong> e guarde o protocolo. Se precisar corrigir, envie de novo: todos os envios ficam registrados e vale o mais recente.</li>
+      </ol>
+      <p style="margin:12px 0 0">Consulte a <a href="https://github.com/renato0503/Aula_Licitacoes/blob/main/legislacao/Lei-14133-2021-Licitacoes-e-Contratos.md" target="_blank" rel="noopener">Lei 14.133/2021</a>, a <a href="https://github.com/renato0503/Aula_Licitacoes/blob/main/legislacao/LC-101-2000-LRF.md" target="_blank" rel="noopener">LRF</a>, a <a href="https://github.com/renato0503/Aula_Licitacoes/blob/main/legislacao/Lei-12527-2011-LAI.md" target="_blank" rel="noopener">LAI</a> e os slides das <a href="../aulas/aula-3.html" target="_blank" rel="noopener">Aula 3</a> e <a href="../aulas/aula-4.html" target="_blank" rel="noopener">Aula 4</a>.</p>
+    </section>
+
+    <section>
+      <h2>Identificação</h2>
+      <div class="two">
+        <div class="field">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" required maxlength="200" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">E-mail</label>
+          <span class="hint">Confira a digitação: é por ele que o envio é identificado.</span>
+          <input type="email" id="email" name="email" required maxlength="200" autocomplete="email">
+        </div>
+      </div>
+    </section>
+
+    <section id="atividade-1">
+      <span class="eyebrow">Atividade 1 · Encontro 3</span>
+      <h2>Caso integrado: do pregão à sanção</h2>
+      <div class="case">Um município de MT fez o <strong>pregão eletrônico de 500 cadeiras escolares</strong>, com orçamento estimado de <strong>R$ 90.000</strong>, critério <strong>menor preço</strong> e modo de disputa <strong>aberto</strong>. Terminada a fase de lances, o quadro ficou assim:</div>
+      <div class="tabela-rolagem">
+        <table class="quadro">
+          <thead><tr><th>Licitante</th><th>Porte</th><th>Último lance</th></tr></thead>
+          <tbody>
+            <tr><td>Gama Ltda.</td><td>Média empresa</td><td class="n">R$ 50.000</td></tr>
+            <tr><td>Alfa Móveis</td><td>Grande empresa</td><td class="n">R$ 70.000</td></tr>
+            <tr><td>Beta Escolar</td><td>EPP (empresa de pequeno porte)</td><td class="n">R$ 72.500</td></tr>
+            <tr><td>Delta Comércio</td><td>Grande empresa</td><td class="n">R$ 81.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Parte A · Julgamento</h3>
+      <div class="field">
+        <label for="f1_gama">A Gama ofertou 44% abaixo do orçamento. O que o pregoeiro deve fazer antes de desclassificá-la?</label>
+        <span class="hint">Lembre que se trata de compra de bens, não de obra. Cite o artigo.</span>
+        <textarea id="f1_gama" name="f1_gama" required maxlength="8000"></textarea>
+      </div>
+      <div class="fato">A Gama foi chamada a comprovar e não conseguiu demonstrar que cumpre o preço. Ela foi desclassificada.</div>
+      <div class="field">
+        <label for="f1_empate">Sem a Gama, há empate ficto entre a Alfa e a Beta? Mostre a conta e explique o que acontece.</label>
+        <span class="hint">LC 123/2006, arts. 44 e 45.</span>
+        <textarea id="f1_empate" name="f1_empate" required maxlength="8000"></textarea>
+      </div>
+      <div class="field">
+        <label for="f1_vencedor">A Beta oferece R$ 69.000. Quem fica em primeiro lugar e qual é o próximo passo do rito?</label>
+        <span class="hint">Pense na ordem das fases do art. 17 e no que acontece se a EPP tiver uma certidão fiscal vencida.</span>
+        <textarea id="f1_vencedor" name="f1_vencedor" required maxlength="8000"></textarea>
+      </div>
+      <div class="field">
+        <label for="f1_recurso">A Alfa discorda do resultado. Como e quando ela deve se manifestar, e qual é o prazo para apresentar as razões?</label>
+        <textarea id="f1_recurso" name="f1_recurso" class="short" required maxlength="8000"></textarea>
+      </div>
+
+      <h3>Parte B · Contrato</h3>
+      <div class="fato">A Beta foi habilitada e assinou o contrato de <strong>R$ 69.000</strong> (R$ 138 por cadeira), com entrega em 30 dias.</div>
+      <div class="field">
+        <label for="f1_eficacia">O que precisa acontecer para esse contrato produzir efeitos? Em que prazo?</label>
+        <textarea id="f1_eficacia" name="f1_eficacia" class="short" required maxlength="8000"></textarea>
+      </div>
+      <div class="field">
+        <label for="f1_aditivo">A Secretaria precisa de mais 100 cadeiras. Pode fazer um aditivo? Mostre a conta e o limite.</label>
+        <textarea id="f1_aditivo" name="f1_aditivo" required maxlength="8000"></textarea>
+      </div>
+      <div class="field">
+        <label for="f1_recebimento">Na entrega, 30 cadeiras chegaram quebradas. O que o fiscal do contrato deve fazer?</label>
+        <span class="hint">Recebimento provisório e definitivo, atesto, rejeição.</span>
+        <textarea id="f1_recebimento" name="f1_recebimento" required maxlength="8000"></textarea>
+      </div>
+
+      <h3>Parte C · Sanção</h3>
+      <div class="fato">A Beta entregou com <strong>40 dias de atraso</strong> e não substituiu as 30 cadeiras quebradas.</div>
+      <div class="field">
+        <label for="f1_infracao">Que infração administrativa a Beta cometeu? Cite o inciso.</label>
+        <textarea id="f1_infracao" name="f1_infracao" class="short" required maxlength="8000"></textarea>
+      </div>
+      <div class="field">
+        <label for="f1_sancao">Que sanção você aplicaria e por quê? Use os critérios de dosimetria da lei.</label>
+        <span class="hint">Art. 156, caput e § 1º. Diga também se a sanção vale só para o município ou para todos os entes.</span>
+        <textarea id="f1_sancao" name="f1_sancao" required maxlength="8000"></textarea>
+      </div>
+      <div class="field">
+        <label for="f1_prazos">Quais são os prazos de defesa e de recurso da Beta contra essa sanção?</label>
+        <textarea id="f1_prazos" name="f1_prazos" class="short" required maxlength="8000"></textarea>
+      </div>
+    </section>
+
+    <section id="atividade-2">
+      <span class="eyebrow">Atividade 2 · Encontro 4</span>
+      <h2>LRF e transparência no seu município</h2>
+      <ol class="how">
+        <li>Escolha um <strong>município de Mato Grosso</strong>, de preferência onde você mora ou trabalha.</li>
+        <li>Encontre o <strong>Relatório de Gestão Fiscal (RGF)</strong> mais recente do Poder Executivo: no portal da transparência do município (seção LRF ou relatórios fiscais) ou no <a href="https://siconfi.tesouro.gov.br" target="_blank" rel="noopener">SICONFI do Tesouro Nacional</a>. O dado está no Anexo 1, "Demonstrativo da Despesa com Pessoal".</li>
+        <li>Depois, avalie a transparência do município e redija um pedido de acesso à informação. Você <strong>não precisa enviar</strong> o pedido.</li>
+      </ol>
+
+      <h3>1. Despesa com pessoal</h3>
+      <div class="two">
+        <div class="field">
+          <label for="f2_municipio">Município</label>
+          <input type="text" id="f2_municipio" name="f2_municipio" required maxlength="300">
+        </div>
+        <div class="field">
+          <label for="f2_periodo">Período do relatório</label>
+          <input type="text" id="f2_periodo" name="f2_periodo" required maxlength="300" placeholder="Ex.: 2º quadrimestre de 2026">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f2_fonte_link">Link do RGF ou da página onde você encontrou o dado</label>
+        <input type="url" id="f2_fonte_link" name="f2_fonte_link" required maxlength="1000" placeholder="https://...">
+      </div>
+      <div class="three">
+        <div class="field">
+          <label for="f2_rcl">Receita corrente líquida (RCL)</label>
+          <input type="text" id="f2_rcl" name="f2_rcl" required maxlength="100" placeholder="R$">
+        </div>
+        <div class="field">
+          <label for="f2_pessoal">Despesa com pessoal do Executivo</label>
+          <input type="text" id="f2_pessoal" name="f2_pessoal" required maxlength="100" placeholder="R$">
+        </div>
+        <div class="field">
+          <label for="f2_percentual">Percentual da RCL</label>
+          <input type="text" id="f2_percentual" name="f2_percentual" required maxlength="50" placeholder="%">
+        </div>
+      </div>
+      <div class="field">
+        <label for="f2_faixa">Em que faixa o Executivo está?</label>
+        <span class="hint">O limite do Executivo municipal é 54% da RCL (art. 20, III, b). Alerta em 90% dele, prudencial em 95%.</span>
+        <select id="f2_faixa" name="f2_faixa" required>
+          <option value="">Selecione</option>
+          <option>Abaixo do limite de alerta (menos de 48,6% da RCL)</option>
+          <option>Limite de alerta (de 48,6% a 51,3% da RCL)</option>
+          <option>Limite prudencial (de 51,3% a 54% da RCL)</option>
+          <option>Acima do limite (mais de 54% da RCL)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f2_consequencias">O que a LRF determina nessa faixa? Cite os artigos.</label>
+        <span class="hint">Se estiver abaixo do alerta, explique o que aconteceria se o município passasse para a faixa seguinte.</span>
+        <textarea id="f2_consequencias" name="f2_consequencias" required maxlength="8000"></textarea>
+      </div>
+
+      <h3>2. Transparência</h3>
+      <div class="field">
+        <label for="f2_pncp">O município publica seus contratos no PNCP? Cole o link de um contrato ou explique o que encontrou.</label>
+        <span class="hint">Lei 14.133/2021, arts. 94 e 174.</span>
+        <textarea id="f2_pncp" name="f2_pncp" class="short" required maxlength="8000"></textarea>
+      </div>
+      <div class="field">
+        <label for="f2_portal">O portal da transparência mostra receitas e despesas atualizadas? O que você encontrou e o que faltou?</label>
+        <span class="hint">LRF, art. 48-A, e LAI, art. 8º.</span>
+        <textarea id="f2_portal" name="f2_portal" class="short" required maxlength="8000"></textarea>
+      </div>
+      <div class="field">
+        <label for="f2_lai_canal">Onde o cidadão faz um pedido de acesso à informação nesse município?</label>
+        <span class="hint">e-SIC, ouvidoria, formulário no site, atendimento presencial. Se não encontrou, diga isso.</span>
+        <textarea id="f2_lai_canal" name="f2_lai_canal" class="short" required maxlength="8000"></textarea>
+      </div>
+
+      <h3>3. Pedido de acesso e recomendação</h3>
+      <div class="field">
+        <label for="f2_pedido_lai">Redija um pedido de acesso à informação sobre um contrato desse município</label>
+        <span class="hint">Diga o que quer (contrato, aditivos, atestados, notas fiscais), com base em que lei e em que prazo espera a resposta. Lembre que não é preciso justificar o pedido.</span>
+        <textarea id="f2_pedido_lai" name="f2_pedido_lai" required maxlength="8000"></textarea>
+      </div>
+      <div class="field">
+        <label for="f2_melhoria">Que melhoria de transparência ou de controle você recomendaria a esse município? Fundamente.</label>
+        <textarea id="f2_melhoria" name="f2_melhoria" required maxlength="8000"></textarea>
+      </div>
+    </section>
+
+    <section>
+      <div class="notice warn" id="sem-endpoint" hidden>O envio desta atividade ainda não foi habilitado pelo professor. Você já pode preencher: o rascunho fica salvo neste navegador e você envia depois.</div>
+      <div class="notice error" id="erro" role="alert" hidden></div>
+      <div class="submit-row">
+        <button type="submit" id="enviar">Enviar as duas atividades</button>
+        <span id="rascunho" role="status"></span>
+      </div>
+    </section>
+  </form>
+</main>
+
+<footer>
+  <div class="wrap">Prof. Renato Rosa · Curso Licitações e Lei de Responsabilidade Fiscal</div>
+</footer>
+
+<script>
+  // Mesma URL /exec da atividade do 1º fim de semana (código em apps-script/Atividades.gs).
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyZ5JOiJdcSIFrAL0dG9EZT2Gy_1nPVYXJJOAwoyjKtY2YxSnSTzwDBgoRDOQo_Kca6/exec';
+  const ATIVIDADE = 'fds2';
+  const CHAVE_RASCUNHO = 'licitacoes-fds2-rascunho-v1';
+  const TEXTO_BOTAO = 'Enviar as duas atividades';
+  let envioHabilitado = true;
+
+  const form = document.getElementById('formulario');
+  const botao = document.getElementById('enviar');
+  const avisoRascunho = document.getElementById('rascunho');
+  const caixaErro = document.getElementById('erro');
+  const painelSucesso = document.getElementById('sucesso');
+
+  const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
+  let envioId = novoId();
+  let enviando = false;
+  let tentativaFeita = false;
+  let temporizador;
+
+  function salvarRascunho() {
+    try {
+      localStorage.setItem(CHAVE_RASCUNHO, JSON.stringify(Object.fromEntries(new FormData(form))));
+      const hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      avisoRascunho.textContent = 'Rascunho salvo às ' + hora;
+    } catch (e) {
+      avisoRascunho.textContent = 'Não foi possível salvar o rascunho neste navegador.';
+    }
+  }
+
+  function apagarRascunho() {
+    try { localStorage.removeItem(CHAVE_RASCUNHO); } catch (e) {}
+  }
+
+  function restaurarRascunho() {
+    let salvo = null;
+    try { salvo = JSON.parse(localStorage.getItem(CHAVE_RASCUNHO)); } catch (e) {}
+    if (!salvo) return;
+    Object.keys(salvo).forEach(function (nome) {
+      const campo = form.elements[nome];
+      if (campo) campo.value = salvo[nome];
+    });
+    avisoRascunho.textContent = 'Rascunho recuperado.';
+  }
+
+  function mostrarErro(mensagem) {
+    caixaErro.textContent = mensagem;
+    caixaErro.hidden = false;
+  }
+
+  function camposValidos() {
+    Array.from(form.elements).forEach(function (campo) {
+      const emBranco = campo.required && campo.type !== 'radio' && !campo.value.trim();
+      if (campo.setCustomValidity) campo.setCustomValidity(emBranco ? 'Preencha este campo.' : '');
+    });
+    return form.reportValidity();
+  }
+
+  function concluirEnvio(resposta, nome) {
+    apagarRascunho();
+    envioId = novoId();
+    tentativaFeita = false;
+    avisoRascunho.textContent = '';
+    document.getElementById('protocolo').textContent = resposta.protocolo;
+    document.getElementById('sucesso-detalhe').textContent =
+      nome + ', suas duas atividades foram gravadas' +
+      (resposta.dataHora ? ' em ' + resposta.dataHora : '') +
+      ' (envio nº ' + resposta.versao + ').';
+    form.hidden = true;
+    painelSucesso.hidden = false;
+    painelSucesso.focus();
+    window.scrollTo(0, 0);
+  }
+
+  async function enviar(evento) {
+    evento.preventDefault();
+    if (enviando || !ENDPOINT || !envioHabilitado) return;
+    caixaErro.hidden = true;
+    if (!camposValidos()) return;
+
+    enviando = true;
+    tentativaFeita = true;
+    botao.disabled = true;
+    botao.textContent = 'Enviando…';
+
+    const dados = Object.fromEntries(new FormData(form));
+    dados.envioId = envioId;
+    dados.atividade = ATIVIDADE;
+
+    try {
+      // text/plain evita a requisição prévia de CORS, que o Apps Script não atende.
+      const http = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(dados),
+        signal: AbortSignal.timeout(60000)
+      });
+      const resposta = await http.json();
+      if (resposta.ok) {
+        concluirEnvio(resposta, dados.nome.trim());
+      } else {
+        const lista = resposta.campos ? ' ' + resposta.campos.join('; ') + '.' : '';
+        mostrarErro(resposta.erro + lista + ' Suas respostas continuam nesta página.');
+      }
+    } catch (e) {
+      mostrarErro('Não foi possível confirmar o envio. Verifique sua conexão e clique em enviar novamente. Suas respostas continuam nesta página.');
+    } finally {
+      enviando = false;
+      botao.disabled = false;
+      botao.textContent = TEXTO_BOTAO;
+    }
+  }
+
+  form.addEventListener('input', function (evento) {
+    if (evento.target.setCustomValidity) evento.target.setCustomValidity('');
+    // Conteúdo alterado depois de uma tentativa é um novo envio, não uma repetição.
+    if (tentativaFeita) { envioId = novoId(); tentativaFeita = false; }
+    clearTimeout(temporizador);
+    temporizador = setTimeout(salvarRascunho, 400);
+  });
+  form.addEventListener('submit', enviar);
+
+  document.getElementById('corrigir').addEventListener('click', function () {
+    painelSucesso.hidden = true;
+    form.hidden = false;
+    window.scrollTo(0, 0);
+  });
+
+  restaurarRascunho();
+  function bloquearEnvio() {
+    envioHabilitado = false;
+    document.getElementById('sem-endpoint').hidden = false;
+    botao.disabled = true;
+  }
+  if (!ENDPOINT) bloquearEnvio();
+  else {
+    // Confere se o servidor já recebe esta atividade; se não, o aluno preenche e o rascunho fica salvo.
+    fetch(ENDPOINT, { signal: AbortSignal.timeout(20000) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { if (!r || !Array.isArray(r.atividades) || r.atividades.indexOf(ATIVIDADE) < 0) bloquearEnvio(); })
+      .catch(function () {});
+  }
+</script>
+</body>
+</html>
