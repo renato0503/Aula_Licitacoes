@@ -79,6 +79,7 @@
     button{width:100%}
   }
 </style>
+<link rel="stylesheet" href="entrega.css">
 </head>
 <body>
 <header>
@@ -96,12 +97,10 @@
 
 <main class="wrap">
 
-  <div class="panel" id="sucesso" tabindex="-1" hidden>
-    <h2>Entrega recebida</h2>
-    <p>Guarde o número do seu protocolo:</p>
-    <p class="protocol" id="protocolo"></p>
-    <p id="sucesso-detalhe"></p>
-    <button type="button" class="secondary" id="corrigir">Corrigir e reenviar</button>
+  <div class="progresso" id="progresso" aria-live="polite">
+    <span id="progresso-texto"></span>
+    <div class="barra" aria-hidden="true"><span></span></div>
+    <a href="#entrega">Ir para a entrega</a>
   </div>
 
   <form id="formulario" novalidate>
@@ -112,7 +111,7 @@
         <li>Faça as duas atividades <strong>individualmente</strong>, com as suas próprias palavras. Todos os campos são obrigatórios.</li>
         <li>Sempre que a pergunta pedir, <strong>cite o artigo da lei</strong>. A resposta certa sem fundamento vale menos.</li>
         <li>Pode preencher aos poucos: o rascunho fica salvo neste navegador até você enviar.</li>
-        <li>Ao terminar, clique em <strong>Enviar as duas atividades</strong> e guarde o protocolo. Se precisar corrigir, envie de novo: todos os envios ficam registrados e vale o mais recente.</li>
+        <li>Ao terminar, vá até <a href="#entrega">Entrega</a>, no fim da página: clique em <strong>Baixar meu trabalho</strong> e envie o PDF ao professor pelo <strong>WhatsApp</strong> ou por <strong>e-mail</strong>.</li>
       </ol>
       <p style="margin:12px 0 0">Consulte a <a href="https://github.com/renato0503/Aula_Licitacoes/blob/main/legislacao/Lei-14133-2021-Licitacoes-e-Contratos.md" target="_blank" rel="noopener">Lei 14.133/2021</a>, a <a href="https://github.com/renato0503/Aula_Licitacoes/blob/main/legislacao/LC-101-2000-LRF.md" target="_blank" rel="noopener">LRF</a>, a <a href="https://github.com/renato0503/Aula_Licitacoes/blob/main/legislacao/Lei-12527-2011-LAI.md" target="_blank" rel="noopener">LAI</a> e os slides das <a href="../aulas/aula-3.html" target="_blank" rel="noopener">Aula 3</a> e <a href="../aulas/aula-4.html" target="_blank" rel="noopener">Aula 4</a>.</p>
     </section>
@@ -126,8 +125,7 @@
         </div>
         <div class="field">
           <label for="email">E-mail</label>
-          <span class="hint">Confira a digitação: é por ele que o envio é identificado.</span>
-          <input type="email" id="email" name="email" required maxlength="200" autocomplete="email">
+                    <input type="email" id="email" name="email" required maxlength="200" autocomplete="email">
         </div>
       </div>
     </section>
@@ -287,13 +285,46 @@
       </div>
     </section>
 
-    <section>
-      <div class="notice warn" id="sem-endpoint" hidden>O envio desta atividade ainda não foi habilitado pelo professor. Você já pode preencher: o rascunho fica salvo neste navegador e você envia depois.</div>
+    <section class="entrega" id="entrega">
+      <span class="eyebrow">Entrega</span>
+      <h2>Terminou? Entregue em 2 passos</h2>
       <div class="notice error" id="erro" role="alert" hidden></div>
-      <div class="submit-row">
-        <button type="submit" id="enviar">Enviar as duas atividades</button>
-        <span id="rascunho" role="status"></span>
+      <div id="pendencias" role="status" hidden></div>
+
+      <div class="passo">
+        <span class="num" aria-hidden="true">1</span>
+        <div>
+          <h3>Baixe seu trabalho</h3>
+          <div class="acoes">
+            <button type="button" id="btn-pdf">Baixar meu trabalho (PDF)</button>
+          </div>
+          <p class="baixados" id="baixados" role="status" hidden></p>
+        </div>
       </div>
+
+      <div class="passo">
+        <span class="num" aria-hidden="true">2</span>
+        <div>
+          <h3>Envie o PDF ao professor</h3>
+          <div id="passo-compartilhar" hidden>
+            <div class="acoes" style="margin-bottom:10px"><button type="button" id="btn-compartilhar">Enviar pelo WhatsApp ou e-mail</button></div>
+            <p>O PDF já vai anexado. Se preferir, use os botões abaixo.</p>
+          </div>
+          <div class="acoes">
+            <a class="botao whats" id="link-whats" href="#" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="botao" id="link-email" href="#">E-mail</a>
+          </div>
+          <p class="contato">Abre a mensagem pronta: <strong>anexe o PDF baixado</strong> e envie.<br>WhatsApp <span id="whats-professor"></span> · <span id="email-professor"></span></p>
+        </div>
+      </div>
+
+      <details class="importar">
+        <summary>Mais opções</summary>
+        <p><button type="button" class="secondary" id="btn-json">Baixar também em JSON</button></p>
+        <p>Continuar em outro aparelho: carregue o JSON baixado antes e a página é preenchida com as suas respostas.</p>
+        <input type="file" id="arquivo-json" accept="application/json,.json">
+      </details>
+      <p id="rascunho" role="status" style="font-size:.86rem;color:var(--muted);margin:10px 0 0"></p>
     </section>
   </form>
 </main>
@@ -302,148 +333,11 @@
   <div class="wrap">Prof. Renato Rosa · Curso Licitações e Lei de Responsabilidade Fiscal</div>
 </footer>
 
+<div id="impressao" aria-hidden="true"></div>
+
 <script>
-  // Mesma URL /exec da atividade do 1º fim de semana (código em apps-script/Atividades.gs).
-  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbyZ5JOiJdcSIFrAL0dG9EZT2Gy_1nPVYXJJOAwoyjKtY2YxSnSTzwDBgoRDOQo_Kca6/exec';
-  const ATIVIDADE = 'fds2';
-  const CHAVE_RASCUNHO = 'licitacoes-fds2-rascunho-v1';
-  const TEXTO_BOTAO = 'Enviar as duas atividades';
-  let envioHabilitado = true;
-
-  const form = document.getElementById('formulario');
-  const botao = document.getElementById('enviar');
-  const avisoRascunho = document.getElementById('rascunho');
-  const caixaErro = document.getElementById('erro');
-  const painelSucesso = document.getElementById('sucesso');
-
-  const novoId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 12);
-  let envioId = novoId();
-  let enviando = false;
-  let tentativaFeita = false;
-  let temporizador;
-
-  function salvarRascunho() {
-    try {
-      localStorage.setItem(CHAVE_RASCUNHO, JSON.stringify(Object.fromEntries(new FormData(form))));
-      const hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-      avisoRascunho.textContent = 'Rascunho salvo às ' + hora;
-    } catch (e) {
-      avisoRascunho.textContent = 'Não foi possível salvar o rascunho neste navegador.';
-    }
-  }
-
-  function apagarRascunho() {
-    try { localStorage.removeItem(CHAVE_RASCUNHO); } catch (e) {}
-  }
-
-  function restaurarRascunho() {
-    let salvo = null;
-    try { salvo = JSON.parse(localStorage.getItem(CHAVE_RASCUNHO)); } catch (e) {}
-    if (!salvo) return;
-    Object.keys(salvo).forEach(function (nome) {
-      const campo = form.elements[nome];
-      if (campo) campo.value = salvo[nome];
-    });
-    avisoRascunho.textContent = 'Rascunho recuperado.';
-  }
-
-  function mostrarErro(mensagem) {
-    caixaErro.textContent = mensagem;
-    caixaErro.hidden = false;
-  }
-
-  function camposValidos() {
-    Array.from(form.elements).forEach(function (campo) {
-      const emBranco = campo.required && campo.type !== 'radio' && !campo.value.trim();
-      if (campo.setCustomValidity) campo.setCustomValidity(emBranco ? 'Preencha este campo.' : '');
-    });
-    return form.reportValidity();
-  }
-
-  function concluirEnvio(resposta, nome) {
-    apagarRascunho();
-    envioId = novoId();
-    tentativaFeita = false;
-    avisoRascunho.textContent = '';
-    document.getElementById('protocolo').textContent = resposta.protocolo;
-    document.getElementById('sucesso-detalhe').textContent =
-      nome + ', suas duas atividades foram gravadas' +
-      (resposta.dataHora ? ' em ' + resposta.dataHora : '') +
-      ' (envio nº ' + resposta.versao + ').';
-    form.hidden = true;
-    painelSucesso.hidden = false;
-    painelSucesso.focus();
-    window.scrollTo(0, 0);
-  }
-
-  async function enviar(evento) {
-    evento.preventDefault();
-    if (enviando || !ENDPOINT || !envioHabilitado) return;
-    caixaErro.hidden = true;
-    if (!camposValidos()) return;
-
-    enviando = true;
-    tentativaFeita = true;
-    botao.disabled = true;
-    botao.textContent = 'Enviando…';
-
-    const dados = Object.fromEntries(new FormData(form));
-    dados.envioId = envioId;
-    dados.atividade = ATIVIDADE;
-
-    try {
-      // text/plain evita a requisição prévia de CORS, que o Apps Script não atende.
-      const http = await fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(dados),
-        signal: AbortSignal.timeout(60000)
-      });
-      const resposta = await http.json();
-      if (resposta.ok) {
-        concluirEnvio(resposta, dados.nome.trim());
-      } else {
-        const lista = resposta.campos ? ' ' + resposta.campos.join('; ') + '.' : '';
-        mostrarErro(resposta.erro + lista + ' Suas respostas continuam nesta página.');
-      }
-    } catch (e) {
-      mostrarErro('Não foi possível confirmar o envio. Verifique sua conexão e clique em enviar novamente. Suas respostas continuam nesta página.');
-    } finally {
-      enviando = false;
-      botao.disabled = false;
-      botao.textContent = TEXTO_BOTAO;
-    }
-  }
-
-  form.addEventListener('input', function (evento) {
-    if (evento.target.setCustomValidity) evento.target.setCustomValidity('');
-    // Conteúdo alterado depois de uma tentativa é um novo envio, não uma repetição.
-    if (tentativaFeita) { envioId = novoId(); tentativaFeita = false; }
-    clearTimeout(temporizador);
-    temporizador = setTimeout(salvarRascunho, 400);
-  });
-  form.addEventListener('submit', enviar);
-
-  document.getElementById('corrigir').addEventListener('click', function () {
-    painelSucesso.hidden = true;
-    form.hidden = false;
-    window.scrollTo(0, 0);
-  });
-
-  restaurarRascunho();
-  function bloquearEnvio() {
-    envioHabilitado = false;
-    document.getElementById('sem-endpoint').hidden = false;
-    botao.disabled = true;
-  }
-  if (!ENDPOINT) bloquearEnvio();
-  else {
-    // Confere se o servidor já recebe esta atividade; se não, o aluno preenche e o rascunho fica salvo.
-    fetch(ENDPOINT, { signal: AbortSignal.timeout(20000) })
-      .then(function (r) { return r.json(); })
-      .then(function (r) { if (!r || !Array.isArray(r.atividades) || r.atividades.indexOf(ATIVIDADE) < 0) bloquearEnvio(); })
-      .catch(function () {});
-  }
+  window.ENTREGA = { codigo: 'FDS2', titulo: 'Atividades do 2º fim de semana', chave: 'licitacoes-fds2-rascunho-v1' };
 </script>
+<script src="entrega.js"></script>
 </body>
 </html>

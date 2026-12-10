@@ -1,0 +1,48 @@
+/* Componentes de entrega compartilhados pelas páginas de atividades. */
+.progresso{position:sticky;top:0;z-index:5;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:0 0 20px;box-shadow:0 2px 6px rgba(0,0,0,.06);display:flex;align-items:center;gap:14px;font-size:.9rem}
+.progresso .barra{flex:1;height:8px;background:#e8eced;border-radius:999px;overflow:hidden}
+.progresso .barra span{display:block;height:100%;width:0;background:var(--turquoise);transition:width .25s}
+.progresso.completo .barra span{background:#2e7d4f}
+.progresso #progresso-texto{white-space:nowrap;color:var(--muted)}
+.progresso a{white-space:nowrap;font-weight:600}
+
+.entrega h2{margin-bottom:6px}
+.passo{display:grid;grid-template-columns:34px 1fr;gap:0 12px;padding:16px 0;border-top:1px solid var(--line)}
+.passo:first-of-type{border-top:0}
+.passo .num{width:30px;height:30px;border-radius:50%;background:var(--petrol);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.passo h3{margin:3px 0 6px;padding:0;border:0}
+.passo p{margin:0 0 10px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+.acoes a.botao{display:inline-flex;align-items:center;gap:8px;font-weight:600;border-radius:6px;padding:11px 22px;text-decoration:none;border:1px solid var(--petrol);background:#fff;color:var(--petrol)}
+.acoes a.botao:hover{background:#eef7f8}
+.acoes a.botao.whats{border-color:#1f8f4e;color:#1a7a43}
+.acoes a.botao.whats:hover{background:#eaf7ef}
+.baixados{font-size:.86rem;color:#2e7d4f;margin:8px 0 0}
+.pendencias{margin:6px 0 0;padding-left:20px;font-size:.9rem}
+.pendencias a{color:var(--error)}
+.notice.ok{background:#eaf7ef;border:1px solid #9fd3b3;color:#1d5c36}
+.contato{font-size:.86rem;color:var(--muted);margin:8px 0 0}
+details.importar{margin-top:8px;font-size:.9rem}
+details.importar summary{cursor:pointer;color:var(--petrol);font-weight:600}
+details.importar p{margin:8px 0}
+.campo-pendente{border-color:var(--error)!important;background:var(--error-bg)!important}
+
+/* Relatório usado só na impressão (plano B quando o PDF não pode ser gerado). */
+#impressao{display:none}
+@media print{
+  body{background:#fff}
+  body>*:not(#impressao){display:none!important}
+  #impressao{display:block;font:11pt/1.45 "Segoe UI",Calibri,Arial,sans-serif;color:#000}
+  #impressao h1{font-size:16pt;margin:0 0 4pt;color:#0f4c5c}
+  #impressao .meta{margin:0 0 14pt;font-size:10pt}
+  #impressao h2{font-size:13pt;color:#0f4c5c;margin:16pt 0 6pt;border-bottom:1px solid #999}
+  #impressao h3{font-size:11.5pt;margin:12pt 0 4pt;color:#0f4c5c}
+  #impressao .q{font-weight:700;margin:8pt 0 2pt;break-after:avoid}
+  #impressao .r{white-space:pre-wrap;margin:0 0 6pt 8pt;padding-left:8pt;border-left:2px solid #ccc}
+  #impressao .r.vazio{color:#a4262c;font-style:italic}
+}
+@media (max-width:600px){
+  .progresso{flex-wrap:wrap;gap:6px 12px}
+  .progresso .barra{flex-basis:100%;order:3}
+  .acoes a.botao{width:100%;justify-content:center}
+}
